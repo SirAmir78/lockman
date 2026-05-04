@@ -33,3 +33,6 @@ class FileLockBackend:
             path.unlink()
         except FileNotFoundError:
             return
+
+    def force_release(self, key: str) -> None:
+        self.release(key)

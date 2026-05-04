@@ -9,3 +9,7 @@ class LockBackend(Protocol):
 
     def release(self, key: str) -> None:
         ...
+
+    def force_release(self, key: str) -> None:
+        """Clear any lock held for *key* without requiring a prior acquire in this process."""
+        ...

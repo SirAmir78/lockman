@@ -82,3 +82,13 @@ def lock(
         yield lock_obj
     finally:
         lock_obj.release()
+
+
+def force_release(key: str, *, backend: LockBackend | None = None) -> None:
+    """Clear any held lock for *key* without having acquired it in this process.
+
+    Use when another worker crashed, was killed, or hung without releasing,
+    leaving a stale lock (especially with :class:`~lockman.backends.FileLockBackend`).
+    """
+    b = backend or FileLockBackend()
+    b.force_release(key)

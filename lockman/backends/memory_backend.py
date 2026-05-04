@@ -19,3 +19,6 @@ class MemoryLockBackend:
     def release(self, key: str) -> None:
         with self._guard:
             self._held_keys.discard(key)
+
+    def force_release(self, key: str) -> None:
+        self.release(key)
