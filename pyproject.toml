@@ -29,12 +29,15 @@ include = ["lockman*"]
 dev = [
     "pytest>=8.0",
     "commitizen>=3.27.0",
+    "fakeredis>=2.23.0",
 ]
+redis = ["redis>=5.0"]
 
 [dependency-groups]
 dev = [
     "pytest>=8.0",
     "commitizen>=3.27.0",
+    "fakeredis>=2.23.0",
 ]
 
 [tool.commitizen]
